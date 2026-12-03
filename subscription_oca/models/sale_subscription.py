@@ -152,6 +152,7 @@ class SaleSubscription(models.Model):
                         logger.exception("Error on subscription invoice generate")
                 if (
                     not subscription.recurring_rule_boundary
+                    and subscription.date
                     and subscription.date <= today
                 ):
                     subscription.close_subscription()
