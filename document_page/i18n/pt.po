@@ -470,6 +470,11 @@ msgid "Parent Menu"
 msgstr "Menu Ascendente"
 
 #. module: document_page
+#: model:ir.model.fields,field_description:document_page.field_document_page__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: document_page
 #: model:ir.model.fields,field_description:document_page.field_document_page__activity_user_id
 msgid "Responsible User"
 msgstr "Utilizador Responsável"
@@ -527,12 +532,6 @@ msgstr ""
 "desta categoria."
 
 #. module: document_page
-#. odoo-python
-#: code:addons/document_page/models/document_page_history.py:0
-msgid "There are no changes in revisions."
-msgstr "Não há alterações nas revisões."
-
-#. module: document_page
 #: model:ir.model.fields,field_description:document_page.field_document_page__name
 #: model_terms:ir.ui.view,arch_db:document_page.view_wiki_filter
 msgid "Title"
@@ -557,6 +556,17 @@ msgstr "Tipo de actividade excecional registada."
 #: model:ir.model.fields,help:document_page.field_document_page__backend_url
 msgid "Use it to link resources univocally"
 msgstr "Utilizar para vincular recursos univocamente"
+
+#. module: document_page
+#: model:ir.model.fields,field_description:document_page.field_document_page__website_message_ids
+#, fuzzy
+msgid "Website Messages"
+msgstr "Páginas"
+
+#. module: document_page
+#: model:ir.model.fields,help:document_page.field_document_page__website_message_ids
+msgid "Website communication history"
+msgstr ""
 
 #. module: document_page
 #: model:ir.model,name:document_page.model_document_page_create_menu
@@ -593,6 +603,9 @@ msgstr "ou"
 msgid "summary"
 msgstr "resumo"
 
+#~ msgid "There are no changes in revisions."
+#~ msgstr "Não há alterações nas revisões."
+
 #~ msgid "Last Modified on"
 #~ msgstr "Última Modificação em"
 
@@ -601,10 +614,6 @@ msgstr "resumo"
 
 #~ msgid "Document History"
 #~ msgstr "Histórico do Documento"
-
-#, fuzzy
-#~ msgid "Website Messages"
-#~ msgstr "Páginas"
 
 #~ msgid "wizard.document.page.history.show_diff"
 #~ msgstr "wizard.document.page.history.show_diff"

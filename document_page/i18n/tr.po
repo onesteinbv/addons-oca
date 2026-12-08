@@ -468,6 +468,11 @@ msgid "Parent Menu"
 msgstr "Sayfa Menu"
 
 #. module: document_page
+#: model:ir.model.fields,field_description:document_page.field_document_page__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: document_page
 #: model:ir.model.fields,field_description:document_page.field_document_page__activity_user_id
 msgid "Responsible User"
 msgstr "Sorumlu Kullanıcı"
@@ -525,12 +530,6 @@ msgstr ""
 "şablon."
 
 #. module: document_page
-#. odoo-python
-#: code:addons/document_page/models/document_page_history.py:0
-msgid "There are no changes in revisions."
-msgstr "Revizyonlarda herhangi bir değişiklik yoktur."
-
-#. module: document_page
 #: model:ir.model.fields,field_description:document_page.field_document_page__name
 #: model_terms:ir.ui.view,arch_db:document_page.view_wiki_filter
 msgid "Title"
@@ -555,6 +554,16 @@ msgstr "Bir istisna etkinliğini gösteren simge."
 #: model:ir.model.fields,help:document_page.field_document_page__backend_url
 msgid "Use it to link resources univocally"
 msgstr "Kaynakları tek anlamlı olarak bağlamak için kullanın"
+
+#. module: document_page
+#: model:ir.model.fields,field_description:document_page.field_document_page__website_message_ids
+msgid "Website Messages"
+msgstr "Web Sitesi Mesajları"
+
+#. module: document_page
+#: model:ir.model.fields,help:document_page.field_document_page__website_message_ids
+msgid "Website communication history"
+msgstr "Web sitesi iletişim geçmişi"
 
 #. module: document_page
 #: model:ir.model,name:document_page.model_document_page_create_menu
@@ -591,6 +600,9 @@ msgstr "ya da"
 msgid "summary"
 msgstr ""
 
+#~ msgid "There are no changes in revisions."
+#~ msgstr "Revizyonlarda herhangi bir değişiklik yoktur."
+
 #~ msgid "SMS Delivery error"
 #~ msgstr "SMS Mesaj Teslim hatası"
 
@@ -617,9 +629,3 @@ msgstr ""
 
 #~ msgid "Followers (Channels)"
 #~ msgstr "Takipçiler (kanal)"
-
-#~ msgid "Website Messages"
-#~ msgstr "Web Sitesi Mesajları"
-
-#~ msgid "Website communication history"
-#~ msgstr "Web sitesi iletişim geçmişi"
