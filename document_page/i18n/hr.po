@@ -473,6 +473,11 @@ msgid "Parent Menu"
 msgstr "Nadređeni izbornik"
 
 #. module: document_page
+#: model:ir.model.fields,field_description:document_page.field_document_page__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: document_page
 #: model:ir.model.fields,field_description:document_page.field_document_page__activity_user_id
 msgid "Responsible User"
 msgstr "Odgovorni korisnik"
@@ -530,12 +535,6 @@ msgstr ""
 "nove stranice u ovoj kategoriji."
 
 #. module: document_page
-#. odoo-python
-#: code:addons/document_page/models/document_page_history.py:0
-msgid "There are no changes in revisions."
-msgstr "Nema izmjena u ovoj reviziji"
-
-#. module: document_page
 #: model:ir.model.fields,field_description:document_page.field_document_page__name
 #: model_terms:ir.ui.view,arch_db:document_page.view_wiki_filter
 msgid "Title"
@@ -559,6 +558,17 @@ msgstr "Tip aktivnosti pri izuzetku na zapisu."
 #. module: document_page
 #: model:ir.model.fields,help:document_page.field_document_page__backend_url
 msgid "Use it to link resources univocally"
+msgstr ""
+
+#. module: document_page
+#: model:ir.model.fields,field_description:document_page.field_document_page__website_message_ids
+#, fuzzy
+msgid "Website Messages"
+msgstr "Stranice"
+
+#. module: document_page
+#: model:ir.model.fields,help:document_page.field_document_page__website_message_ids
+msgid "Website communication history"
 msgstr ""
 
 #. module: document_page
@@ -596,6 +606,9 @@ msgstr "ili"
 msgid "summary"
 msgstr "sažetak"
 
+#~ msgid "There are no changes in revisions."
+#~ msgstr "Nema izmjena u ovoj reviziji"
+
 #~ msgid "SMS Delivery error"
 #~ msgstr "Greška u slanju SMSa"
 
@@ -610,10 +623,6 @@ msgstr "sažetak"
 
 #~ msgid "Number of messages which requires an action"
 #~ msgstr "Broj poruka koje zahtijevaju neku radnju"
-
-#, fuzzy
-#~ msgid "Website Messages"
-#~ msgstr "Stranice"
 
 #~ msgid "wizard.document.page.history.show_diff"
 #~ msgstr "wizard.document.page.history.show_diff"

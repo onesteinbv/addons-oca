@@ -472,6 +472,11 @@ msgid "Parent Menu"
 msgstr "Oudermenu"
 
 #. module: document_page
+#: model:ir.model.fields,field_description:document_page.field_document_page__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: document_page
 #: model:ir.model.fields,field_description:document_page.field_document_page__activity_user_id
 msgid "Responsible User"
 msgstr ""
@@ -523,12 +528,6 @@ msgid ""
 msgstr ""
 
 #. module: document_page
-#. odoo-python
-#: code:addons/document_page/models/document_page_history.py:0
-msgid "There are no changes in revisions."
-msgstr "Er zijn geen wijzigingen in revisies."
-
-#. module: document_page
 #: model:ir.model.fields,field_description:document_page.field_document_page__name
 #: model_terms:ir.ui.view,arch_db:document_page.view_wiki_filter
 msgid "Title"
@@ -552,6 +551,17 @@ msgstr ""
 #. module: document_page
 #: model:ir.model.fields,help:document_page.field_document_page__backend_url
 msgid "Use it to link resources univocally"
+msgstr ""
+
+#. module: document_page
+#: model:ir.model.fields,field_description:document_page.field_document_page__website_message_ids
+#, fuzzy
+msgid "Website Messages"
+msgstr "Pagina's"
+
+#. module: document_page
+#: model:ir.model.fields,help:document_page.field_document_page__website_message_ids
+msgid "Website communication history"
 msgstr ""
 
 #. module: document_page
@@ -589,15 +599,14 @@ msgstr "of"
 msgid "summary"
 msgstr ""
 
+#~ msgid "There are no changes in revisions."
+#~ msgstr "Er zijn geen wijzigingen in revisies."
+
 #~ msgid "Last Modified on"
 #~ msgstr "Laatst aangepast op"
 
 #~ msgid "Document History"
 #~ msgstr "Documenthistorie"
-
-#, fuzzy
-#~ msgid "Website Messages"
-#~ msgstr "Pagina's"
 
 #~ msgid "wizard.document.page.history.show_diff"
 #~ msgstr "wizard.document.page.history.show_diff"
