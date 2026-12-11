@@ -35,6 +35,24 @@ msgstr ""
 
 #. module: dms
 #. odoo-python
+#: code:addons/dms/models/dms_category.py:0
+msgid "%(categ_code)s (Copy)"
+msgstr ""
+
+#. module: dms
+#. odoo-python
+#: code:addons/dms/models/dms_category.py:0
+msgid "%(categ_name)s (Copy)"
+msgstr ""
+
+#. module: dms
+#. odoo-python
+#: code:addons/dms/models/directory.py:0
+msgid "%(dir_code)s (Copy)"
+msgstr ""
+
+#. module: dms
+#. odoo-python
 #: code:addons/dms/models/access_groups.py:0
 msgid "%s (copy)"
 msgstr ""
@@ -402,12 +420,6 @@ msgid "All Files"
 msgstr ""
 
 #. module: dms
-#. odoo-javascript
-#: code:addons/dms/static/src/js/views/dms_file_upload.esm.js:0
-msgid "An error occurred during the upload"
-msgstr ""
-
-#. module: dms
 #: model:dms.tag,name:dms.tag_06_demo
 msgid "Apps"
 msgstr ""
@@ -486,6 +498,11 @@ msgid "Category"
 msgstr ""
 
 #. module: dms
+#: model:ir.model.constraint,message:dms.constraint_dms_category_code_uniq
+msgid "Category code already exists!"
+msgstr ""
+
+#. module: dms
 #: model:ir.model.constraint,message:dms.constraint_dms_category_name_uniq
 msgid "Category name already exists!"
 msgstr ""
@@ -531,6 +548,12 @@ msgstr ""
 #: model:ir.model.fields.selection,name:dms.selection__res_company__documents_onboarding_state__closed
 #: model:ir.model.fields.selection,name:dms.selection__res_company__documents_onboarding_storage_state__closed
 msgid "Closed"
+msgstr ""
+
+#. module: dms
+#: model:ir.model.fields,field_description:dms.field_dms_category__code
+#: model:ir.model.fields,field_description:dms.field_dms_directory__code
+msgid "Code"
 msgstr ""
 
 #. module: dms
@@ -804,7 +827,7 @@ msgstr ""
 
 #. module: dms
 #: model_terms:ir.ui.view,arch_db:dms.res_config_settings_view_form
-msgid "Define the maximum upload size of a file in MB"
+msgid "Define the maximum upload size of a file in MB (0 MB - No limit)"
 msgstr ""
 
 #. module: dms
@@ -858,6 +881,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:dms.field_wizard_dms_file_move__directory_id
 #: model:onboarding.onboarding.step,title:dms.onboarding_step_create_directory
 msgid "Directory"
+msgstr ""
+
+#. module: dms
+#: model:ir.model.constraint,message:dms.constraint_dms_directory_code_uniq
+msgid "Directory code already exists!"
 msgstr ""
 
 #. module: dms
@@ -1309,12 +1337,6 @@ msgid "Internal / Human Resource"
 msgstr ""
 
 #. module: dms
-#. odoo-python
-#: code:addons/dms/models/dms_file.py:0
-msgid "Invalid attachments!"
-msgstr ""
-
-#. module: dms
 #: model_terms:ir.ui.view,arch_db:dms.view_dms_category_form
 msgid "Invoices"
 msgstr ""
@@ -1423,6 +1445,11 @@ msgstr ""
 #. module: dms
 #: model:ir.model.fields,field_description:dms.field_dms_file__locked_by
 msgid "Locked By"
+msgstr ""
+
+#. module: dms
+#: model_terms:ir.ui.view,arch_db:dms.portal_my_home_dms
+msgid "Manage your documents"
 msgstr ""
 
 #. module: dms
@@ -1568,12 +1595,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:dms.field_dms_directory__activity_type_id
 #: model:ir.model.fields,field_description:dms.field_dms_file__activity_type_id
 msgid "Next Activity Type"
-msgstr ""
-
-#. module: dms
-#. odoo-python
-#: code:addons/dms/models/dms_file.py:0
-msgid "No attachment was provided"
 msgstr ""
 
 #. module: dms
@@ -1913,6 +1934,12 @@ msgid "Size (human readable)"
 msgstr ""
 
 #. module: dms
+#. odoo-python
+#: code:addons/dms/controllers/main.py:0
+msgid "Something horrible happened"
+msgstr ""
+
+#. module: dms
 #: model:ir.model.fields,field_description:dms.field_dms_directory__starred
 #: model_terms:ir.ui.view,arch_db:dms.view_dms_directory_kanban
 msgid "Starred"
@@ -2214,6 +2241,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:dms.field_dms_file__permission_write
 #: model:ir.model.fields,field_description:dms.field_dms_security_mixin__permission_write
 msgid "Write Access"
+msgstr ""
+
+#. module: dms
+#. odoo-python
+#: code:addons/dms/controllers/main.py:0
+msgid "You are not allowed to upload a file here."
 msgstr ""
 
 #. module: dms

@@ -109,6 +109,7 @@ class DmsDirectory(models.Model):
         compute_sudo=True,
         recursive=True,
     )
+    code = fields.Char()
     complete_name = fields.Char(
         compute="_compute_complete_name", store=True, recursive=True
     )
@@ -209,6 +210,10 @@ class DmsDirectory(models.Model):
                 """,
     )
 
+    _sql_constraints = [
+        ("code_uniq", "unique (code)", "Directory code already exists!"),
+    ]
+
     @api.model
     def _get_domain_by_access_groups(self, operation):
         """Special rules for directories."""
@@ -241,25 +246,24 @@ class DmsDirectory(models.Model):
     def check_access_token(self, access_token=False):
         res = False
         if access_token:
-            items = (
+            token_directory = (
                 self.env["dms.directory"]
                 .sudo()
-                .search([("access_token", "=", access_token)])
+                .search([("access_token", "=", access_token)], limit=1)
             )
-            if items:
-                item = items[0]
-                if item.id == self.id:
-                    return True
+            if token_directory:
                 # sudo because the user might not usually have access to the record but
                 # now the token is valid.
+                # `seen` bounds the walk: _check_directory_recursion rejects
+                # cycles created through the ORM, but this path is reachable
+                # anonymously and must not hang on corrupted data.
                 directory_item = self.sudo()
-                while directory_item.parent_id:
-                    if directory_item.id == item.id:
+                seen = set()
+                while directory_item and directory_item.id not in seen:
+                    if directory_item.id == token_directory.id:
                         return True
+                    seen.add(directory_item.id)
                     directory_item = directory_item.parent_id
-                # Fix last level
-                if directory_item.id == item.id:
-                    return True
         return res
 
     @api.model
@@ -383,15 +387,18 @@ class DmsDirectory(models.Model):
             return [("user_star_ids", "in", [self.env.uid])]
         return [("user_star_ids", "not in", [self.env.uid])]
 
-    @api.depends("name", "parent_id.complete_name")
+    @api.depends("code", "name", "parent_id.complete_name")
     def _compute_complete_name(self):
-        for category in self:
-            if category.parent_id:
-                category.complete_name = (
-                    f"{category.parent_id.complete_name} / {category.name}"
+        for directory in self:
+            name = directory.name
+            if code := directory.code:
+                name = f"[{code}] {name}"
+            if directory.parent_id:
+                directory.complete_name = (
+                    f"{directory.parent_id.complete_name} / {name}"
                 )
             else:
-                category.complete_name = category.name
+                directory.complete_name = name
 
     @api.depends("parent_id")
     def _compute_storage_id(self):
@@ -479,7 +486,7 @@ class DmsDirectory(models.Model):
             groups = one.group_ids
             if one.inherit_group_ids:
                 groups |= one.parent_id.complete_group_ids
-            self.complete_group_ids = groups
+            one.complete_group_ids = groups
 
     # View
     @api.depends("is_root_directory")
@@ -572,7 +579,7 @@ class DmsDirectory(models.Model):
                 children = record.sudo().parent_id.child_directory_ids
 
             if children.filtered(
-                lambda child, record=record: child.name == record.name
+                lambda child, record=record: child.display_name == record.display_name
                 and child != record
             ):
                 raise ValidationError(
@@ -593,7 +600,12 @@ class DmsDirectory(models.Model):
 
     def copy_data(self, default=None):
         vals_list = super().copy_data(default)
+        default = default or {}
+        default_code = default.get("code")
+        default_name = default.get("name")
         for directory, vals in zip(self, vals_list, strict=False):
+            if not default_code and (code := directory.code):
+                vals["code"] = directory.env._("%(dir_code)s (Copy)", dir_code=code)
             if vals.get("parent_id"):
                 parent_directory = self.browse(vals.get("parent_id"))
                 names = parent_directory.sudo().child_directory_ids.mapped("name")
@@ -601,7 +613,7 @@ class DmsDirectory(models.Model):
                 names = self.sudo().storage_id.root_directory_ids.mapped("name")
             else:
                 names = self.sudo().parent_id.child_directory_ids.mapped("name")
-            vals["name"] = unique_name(directory.name, names)
+            vals["name"] = unique_name(default_name or directory.name, names)
         return vals_list
 
     def _alias_get_creation_values(self):
@@ -625,8 +637,8 @@ class DmsDirectory(models.Model):
             parent_directory._process_message(msg_dict)
             return parent_directory
         names = parent_directory.child_directory_ids.mapped("name")
-        slug = self.env["ir.http"]._slug
-        subject = slug(msg_dict.get("subject", _("Alias-Mail-Extraction")))
+        slugify = self.env["ir.http"]._slugify
+        subject = slugify(msg_dict.get("subject", _("Alias-Mail-Extraction")))
         defaults = dict(
             {"name": unique_name(subject, names, escape_suffix=True)}, **custom_values
         )
@@ -646,10 +658,9 @@ class DmsDirectory(models.Model):
                 "directory_id": self.id,
                 "name": uname,
             }
-            try:
-                vals["content"] = base64.b64encode(attachment.content)
-            except Exception:
-                vals["content"] = attachment.content
+            if isinstance(contents_raw := attachment.content, str):
+                contents_raw = contents_raw.encode()
+            vals["content"] = base64.b64encode(contents_raw)
             self.env["dms.file"].sudo().create(vals)
             names.append(uname)
 

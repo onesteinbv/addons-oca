@@ -2,14 +2,15 @@
 # Copyright 2020 Creu Blanca
 # Copyright 2021-2022 Tecnativa - Víctor Martínez
 # Copyright 2024 Subteno - Timothée Vannier (https://www.subteno.com).
+# Copyright 2026 Simone Rubino - PyTech
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
-
+import base64
 import os
 
 from odoo import Command
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import new_test_user
-from odoo.tests.common import users
+from odoo.tests.common import tagged, users
 from odoo.tools import mute_logger
 
 from .common import StorageDatabaseBaseCase
@@ -85,6 +86,14 @@ class DirectoryTestCaseBase(StorageDatabaseBaseCase):
             msg="The copied subdirectory should have the same number of "
             "files as the original subdirectory",
         )
+
+    @users("dms-manager", "dms-user")
+    def test_copy_default_name(self):
+        default_name = "Test Default Name"
+        copied_directory = self.directory.copy(default={"name": default_name})
+        self.assertEqual(default_name, copied_directory.name)
+        # Cleanup for next user
+        copied_directory.unlink()
 
     @users("dms-manager", "dms-user")
     def test_rename_directory(self):
@@ -237,8 +246,37 @@ class DirectoryTestCaseBase(StorageDatabaseBaseCase):
         )
 
     @users("dms-manager", "dms-user")
+    def test_code(self):
+        self.directory.code = code = "TESTCODE"
+        self.assertIn(code, self.directory.display_name)
+        copied_directory = self.directory.copy()
+        self.assertIn(code, copied_directory.code)
+        # Cleanup for next user
+        copied_directory.unlink()
+
+    @users("dms-manager", "dms-user")
     def test_size(self):
         self.assertTrue(self.directory.size, msg="The directory should have a size")
+
+    @users("dms-manager", "dms-user")
+    def test_check_name_root_sub(self):
+        """A sub-directory and a root directory can have the same name."""
+        new_sub_directory = self.create_directory(directory=self.directory)
+        generated_name = new_sub_directory.name
+        new_root_directory = self.create_directory(storage=self.storage)
+        new_root_directory.name = generated_name
+        self.assertEqual(new_root_directory.name, new_sub_directory.name)
+
+    @users("dms-manager", "dms-user")
+    def test_check_name_different_code(self):
+        """Sibling Directories with different code can have the same name."""
+        sub_directory = self.create_directory(directory=self.directory)
+        sub_directory.code = f"Code for User {self.env.uid}"
+        other_sub_directory = self.create_directory(directory=self.directory)
+        other_sub_directory.code = f"Other Code for User {self.env.uid}"
+        other_sub_directory.name = sub_directory.name
+        self.assertNotEqual(sub_directory.code, other_sub_directory.code)
+        self.assertEqual(sub_directory.name, other_sub_directory.name)
 
     @users("dms-manager", "dms-user")
     def test_name_get(self):
@@ -280,7 +318,27 @@ class DirectoryTestCaseBase(StorageDatabaseBaseCase):
         with self.assertRaises(AccessError):
             root_directory.with_user(user).unlink()
 
+    def test_user_no_permission(self):
+        """When a user has no access to a directory,
+        they can perform no CRUD."""
+        user = self.user
+        self.assertNotIn(user, self.directory.group_ids.users)
+        directory = self.directory.with_user(user)
+        self.assertFalse(directory.permission_create)
+        self.assertFalse(directory.permission_read)
+        self.assertFalse(directory.permission_unlink)
+        self.assertFalse(directory.permission_write)
 
+    def test_sudo_all_permission(self):
+        """When a user is sudo, they can perform every CRUD."""
+        directory = self.directory.sudo()
+        self.assertTrue(directory.permission_create)
+        self.assertTrue(directory.permission_read)
+        self.assertTrue(directory.permission_unlink)
+        self.assertTrue(directory.permission_write)
+
+
+@tagged("post_install", "-at_install")
 class DirectoryMailTestCase(StorageDatabaseBaseCase):
     @classmethod
     def setUpClass(cls):
@@ -300,13 +358,14 @@ class DirectoryMailTestCase(StorageDatabaseBaseCase):
     @mute_logger("odoo.addons.mail.mail_thread")
     def test_mail_alias_files(self):
         self.directory.write({"alias_process": "files", "alias_name": "directory+test"})
-        self._handle_mail_reception()
-
-    def _handle_mail_reception(self):
         with open(os.path.join(_path, "tests", "data", "mail01.eml")) as file:
             self.env["mail.thread"].message_process(None, file.read())
         with open(os.path.join(_path, "tests", "data", "mail02.eml")) as file:
             self.env["mail.thread"].message_process(None, file.read())
+        # Check file created from mail02.eml further, ensure we can decode b64 contents.
+        dms_file = self.env["dms.file"].search([], limit=1, order="id desc")
+        self.assertEqual(dms_file.name, "bookmarks-really-short.html")
+        self.assertNotEqual(base64.b64decode(dms_file.content), dms_file.content)
 
     @mute_logger("odoo.addons.mail.mail_thread")
     def test_mail_alias_directory(self):
