@@ -43,7 +43,7 @@ msgstr "Instellingen"
 #. module: document_knowledge
 #: model:res.groups,name:document_knowledge.group_document_user
 #, fuzzy
-msgid "Document Knowledge user"
+msgid "User"
 msgstr "Kennis"
 
 #. module: document_knowledge
