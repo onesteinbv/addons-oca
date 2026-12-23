@@ -321,7 +321,7 @@ msgstr ""
 
 #. module: document_page
 #: model:ir.model.fields,field_description:document_page.field_document_page__content_date
-msgid "Last Contribution Date"
+msgid "Last Contribution"
 msgstr ""
 
 #. module: document_page
