@@ -81,7 +81,7 @@ msgstr ""
 #: model:ir.actions.act_window,name:document_page.action_browse_all_content
 #: model:ir.actions.act_window,name:document_page.action_browse_top_content
 #: model:ir.ui.menu,name:document_page.menu_browse_content
-msgid "Browse Wiki Content"
+msgid "Browse"
 msgstr ""
 
 #. module: document_page
